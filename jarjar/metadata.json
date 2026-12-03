@@ -11,6 +11,18 @@
       },
       "path": "META-INF/jarjar/mcwifipnp-2.1.4-26.3-neoforge.jar",
       "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "io.github.lwarqiu1shz",
+        "artifact": "arqiucore"
+      },
+      "version": {
+        "range": "[1.0.0,2.0.0)",
+        "artifactVersion": "1.0.0+26.3NeoForge"
+      },
+      "path": "META-INF/jarjar/arqiucore-1.0.0+26.3NeoForge.jar",
+      "isObfuscated": false
     }
   ]
 }

@@ -16,8 +16,7 @@
     "client.McwifipnpConfigMixin",
     "client.WorldOptionsLobbyMixin",
     "client.WorldOptionsDifficultyMixin",
-    "client.UPnPModuleMixin",
-    "client.ModListSearchMixin"
+    "client.UPnPModuleMixin"
   ],
   "injectors": {
     "defaultRequire": 1
