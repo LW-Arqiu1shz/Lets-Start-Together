@@ -25,3 +25,6 @@ round.properties
 
 # Compile-only jars of other mods (mcwifipnp, Apache-2.0)
 !compile-libs/*.jar
+
+# Local build log
+build.log
