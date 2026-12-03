@@ -118,7 +118,8 @@ public final class LobbyClient {
      */
     public static void onChatMessage(Component message) {
         Connection current = connection;
-        if (current == null || addingToChat) {
+        // 已经进了世界（有了游戏里的连接）就不再是小厅：这时再发小厅的包会断开连接（别的模组在进世界那一刻发聊天消息时会这样）。
+        if (current == null || addingToChat || Minecraft.getInstance().getConnection() != null) {
             return;
         }
         if (current.isMemoryConnection()) {

@@ -13,10 +13,7 @@
     "client.IntegratedServerMixin",
     "client.ChatComponentMixin",
     "client.ShareToLanScreenNewMixin",
-    "client.UPnPModuleMixin",
-    "client.ModListScreenMixin",
-    "client.ModListEntryMixin",
-    "client.ModListSortMixin"
+    "client.UPnPModuleMixin"
   ],
   "injectors": {
     "defaultRequire": 1

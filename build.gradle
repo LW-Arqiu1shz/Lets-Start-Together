@@ -19,11 +19,15 @@ neoForge {
     mods { "${mod_id}" { sourceSet(sourceSets.main) } }
 }
 repositories {
+    flatDir { dirs 'compile-libs' }
     maven { url = 'https://maven.fabricmc.net/' }
     mavenCentral()
 }
 def mcwifipnpJar = 'compile-libs/mcwifipnp-2.0.8-26.1.2-neoforge.jar'
 dependencies {
+    // 阿秋模组核心（arqiucore）：更新提醒、模组列表双语名称等通用功能。整个嵌进本模组的 jar（META-INF/jarjar），玩家无需另装；
+    // 几个模组都带着时 NeoForge 只加载最新的一份。本模组的 jarjar 清单是手写的（见文件末尾），所以这里不用 jarJar 配置。
+    implementation 'io.github.lwarqiu1shz:arqiucore:1.0.0+26.1.2NeoForge'
     // NeoForge 运行时自带 Sponge Mixin，这里只在编译期用一下。
     compileOnly 'net.fabricmc:sponge-mixin:0.17.3+mixin.0.8.7'
     compileOnly 'io.github.llamalad7:mixinextras-common:0.5.4'
@@ -40,6 +44,6 @@ processResources {
     filteringCharset = 'UTF-8'
     filesMatching('META-INF/neoforge.mods.toml') { expand props }
 }
-// 把 mcwifipnp 原样放进 jar 的 META-INF/jarjar，清单是本目录的 jarjar/metadata.json。
+// 把 mcwifipnp 和阿秋模组核心原样放进 jar 的 META-INF/jarjar，清单是本目录的 jarjar/metadata.json。
 // 清单不放进 resources：开发环境里没有那个内嵌 jar，看到清单会启动失败（开发时把 mcwifipnp 放进 run/mods）。
-tasks.named('jar') { from(files(mcwifipnpJar, 'jarjar/metadata.json')) { into 'META-INF/jarjar' } }
+tasks.named('jar') { from(files(mcwifipnpJar, 'compile-libs/arqiucore-1.0.0+26.1.2NeoForge.jar', 'jarjar/metadata.json')) { into 'META-INF/jarjar' } }
